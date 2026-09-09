@@ -585,10 +585,65 @@ CREATE TABLE `orders_detail` (
 | commit            | menyimpan secara permanen seluruh proses transaksi |
 | rollback          | membatalkan secara permanen proses transaksi       |
  - tidak bisa menggunakkan ddl(merubah struktur table)
+---
+## locking
+- untuk mengunci data di database
+- penting agar data konsisten dan terjaga
+- race kondisi mengubah data yang sama secara rebutan atau balapan
+- otomatis locking saat menggunakkan transaction sampai kita lakukan commit atau rollback
+- lock table untuk apa??
+- write cuma saya yang bisa crud yang lain(session lain) bakal ditolak
+- read saya dan session diperbolehkan select saja
 --- 
-### masih di menit ke 05:46:00
+### root user
+- super administrator
+- best practice menyarankan untuk tidak pakai root
+- buat user dan bikin dia hanya bisa mengakses query tertentu seperti select lalu query dml tidak diperbolehkan 
+---
+### hak akses dan user
+
+```sql
+--1.buat user
+create user 'aji'@'localhost';
+create user 'aji_sendaru'@'%'; --% mengakses dari manapun artinya hacker 
+                -- bisa melakukan brute force attack
+--2.hapus user
+drop user 'aji'@'localhost'; -- cuma bisa diakses di lokalhost aja 
+drop user 'aji_sendaru'@'%';
+--3. tetapkan hal yang diperbolehkan
+grant select on belajar_mysql.* to 'aji'@'localhost'; -- db.* semua table
+
+grant insert,select,update on belajar_mysql.* to 'aji_sendaru'@'%'
+--4.tampilkan hak akses
+show grants for 'aji'@'localhost'; 
+show grants for 'aji_sendaru'@'%'
+-- revoke
+--5. revoke hak akses
+revoke select on belajar_mysql.* from 'aji'@'localhost'
+--6.set password
+set password for 'aji'@'localhost'='rahasia'
+set password for 'aji_sendaru'@'%'='rahasia'
+```
+---
+### backup database
+- pake mysql dump
+```sql
+mysqldump belajar_mysql --user root --password --result-file=/Users/administrator/Desktop/backup.sql
+```
+---
+### restore database
+- pakai mysql client atau perintah sql
+```sql
+					
+mysql --user=root --password belajar_mysql_import < backup_database.sql
+```
+---
+
+### masih di menit ke 06:31:00
 ![](https://www.youtube.com/watch?v=xYBclb-sYQ4&list=PL-CtdCApEFH_P2_2zR6pvDublvpD3fF6W)
 
 ---
 https://www.geeksforgeeks.org/dbms/database-design-ultimate-guide/
 https://dqlab.id/mengenal-left-join-sql-and-implementasi-pada-beberapa-tabel
+
+[[acid]]
