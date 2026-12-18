@@ -77,6 +77,40 @@ string disimpan di heap karena string bisa mengembang melebar dan menyempit diba
 
 ![](images/multiple_traido.png)
 
+![](images/generic_type_bound.png)
+
+![](images/collection.png)
+
+![](images/collection_vektor.png)
+
+![](images/collection_sequences.png)
+
+
+![](images/map.png)
+
+![](images/hashmapbtreemap.png)
+
+kalau mau urut maka gunakan btreemap
+
+![](images/set.png)
+
+![](images/hashset_btreeset.png)
+
+![](images/iterator_method.png)
+
+![](images/recoverable_error.png)
+
+
+![](images/operatortandatanya.png)
+
+
+![](images/lifetime_in_fn.png)
+
+![](images/lifetimeAnotation.png)
+
+![](images/lifetime_tidak_mengubah_alur_hidup.png)
+
+
 
 yang disimpan di heap kepemilikan owner akan dipindahkan
 kalau di stack di copy datanya
