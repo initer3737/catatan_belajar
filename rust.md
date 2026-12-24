@@ -110,6 +110,17 @@ kalau mau urut maka gunakan btreemap
 
 ![](images/lifetime_tidak_mengubah_alur_hidup.png)
 
+![](images/smart_pointer.png)
+
+
+![](images/smart_pointer2.png)
+
+
+![](images/deref_trait.png)
+
+
+
+
 
 
 yang disimpan di heap kepemilikan owner akan dipindahkan
